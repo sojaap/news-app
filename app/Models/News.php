@@ -21,4 +21,9 @@ class News extends Model
     {
         return $this->hasMany(Komentar::class, 'news_id');
     }
+    
+     public function getFormattedDateAttribute()
+    {
+        return $this->created_at->format('d M Y');
+    }
 }

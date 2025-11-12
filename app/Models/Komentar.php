@@ -16,4 +16,9 @@ class Komentar extends Model
     {
         return $this->belongsTo(News::class, 'news_id');
     }
+    
+     public function getFormattedDateAttribute()
+    {
+        return $this->created_at->format('d M Y, H:i');
+    }
 }
