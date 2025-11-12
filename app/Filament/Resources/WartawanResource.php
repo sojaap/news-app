@@ -13,7 +13,7 @@ use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\Filter;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Database\Eloquent\SoftDeletingScope;
+// HAPUS: use Illuminate\Database\Eloquent\SoftDeletingScope; 
 
 class WartawanResource extends Resource
 {
@@ -22,11 +22,11 @@ class WartawanResource extends Resource
     protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
     protected static ?string $navigationLabel = 'Jurnalis';
     protected static ?string $pluralModelLabel = 'Jurnalis';
-    protected static ?string $navigationGroup = 'User Management';
     protected static ?string $modelLabel = 'Jurnalis';
+    protected static ?string $navigationGroup = 'User Management';
     protected static ?int $navigationSort = 1;
 
-    // 🔹 FORM
+    // 🔹 FORM (TIDAK BERUBAH)
     public static function form(Forms\Form $form): Forms\Form
     {
         return $form->schema([
@@ -82,14 +82,12 @@ class WartawanResource extends Resource
                     ->sortable(),
             ])
             ->filters([
-                // Tables\Filters\TrashedFilter::make(),
-
-                // Filter wartawan yang punya berita
+                // HAPUS: Tables\Filters\TrashedFilter::make(), 
+                
                 Filter::make('has_news')
                     ->label('Memiliki Berita')
                     ->query(fn (Builder $query) => $query->has('news')),
 
-                // Filter wartawan tanpa berita
                 Filter::make('no_news')
                     ->label('Belum Ada Berita')
                     ->query(fn (Builder $query) => $query->doesntHave('news')),
@@ -102,8 +100,8 @@ class WartawanResource extends Resource
             ->bulkActions([
                 Tables\Actions\BulkActionGroup::make([
                     Tables\Actions\DeleteBulkAction::make(),
-                    Tables\Actions\ForceDeleteBulkAction::make(),
-                    Tables\Actions\RestoreBulkAction::make(),
+                    // HAPUS: Tables\Actions\ForceDeleteBulkAction::make(),
+                    // HAPUS: Tables\Actions\RestoreBulkAction::make(),
                 ]),
             ]);
     }
@@ -112,11 +110,12 @@ class WartawanResource extends Resource
     public static function getRelations(): array
     {
         return [
-            // RelationManagers\NewsRelationManager::class
+            // FIX KRUSIAL: Menonaktifkan Relasi Manager yang bermasalah.
+            // RelationManagers\NewsRelationManager::class,
         ];
     }
 
-    // 🔹 ROUTES / PAGES
+    // 🔹 ROUTES / PAGES (TIDAK BERUBAH)
     public static function getPages(): array
     {
         return [
@@ -129,13 +128,11 @@ class WartawanResource extends Resource
     // 🔹 QUERY
     public static function getEloquentQuery(): Builder
     {
-        return parent::getEloquentQuery()
-            ->withoutGlobalScopes([
-                SoftDeletingScope::class,
-            ]);
+        // FIX KRUSIAL: HAPUS withoutGlobalScopes
+        return parent::getEloquentQuery();
     }
 
-    // 🔹 NOTIFIKASI CRUD
+    // 🔹 NOTIFIKASI CRUD (TIDAK BERUBAH)
     protected function getCreatedNotificationTitle(): ?string
     {
         return 'Wartawan berhasil ditambahkan!';

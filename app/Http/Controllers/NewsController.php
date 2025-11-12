@@ -32,6 +32,7 @@ class NewsController extends Controller
 
         // Wartawan yang belum punya berita
         $wartawan_baru = Wartawan::doesntHave('news')->get();
+
         
     }
 
