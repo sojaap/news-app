@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Filament\Resources\WartawanResource\RelationManagers;
+namespace App\Filament\Resources;
 
 use App\Filament\Resources\WartawanResource\Pages;
 use App\Filament\Resources\WartawanResource\RelationManagers;
@@ -22,8 +22,8 @@ class WartawanResource extends Resource
     protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
     protected static ?string $navigationLabel = 'Jurnalis';
     protected static ?string $pluralModelLabel = 'Jurnalis';
-    protected static ?string $modelLabel = 'Jurnalis';
     protected static ?string $navigationGroup = 'User Management';
+    protected static ?string $modelLabel = 'Jurnalis';
     protected static ?int $navigationSort = 1;
 
     // 🔹 FORM
@@ -82,7 +82,7 @@ class WartawanResource extends Resource
                     ->sortable(),
             ])
             ->filters([
-                Tables\Filters\TrashedFilter::make(),
+                // Tables\Filters\TrashedFilter::make(),
 
                 // Filter wartawan yang punya berita
                 Filter::make('has_news')
@@ -112,7 +112,7 @@ class WartawanResource extends Resource
     public static function getRelations(): array
     {
         return [
-            RelationManagers\NewsRelationManager::class
+            // RelationManagers\NewsRelationManager::class
         ];
     }
 
